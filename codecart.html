@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Карты - Ввод кода</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #0b0d17;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Background Glows */
+        .bg-glow-1 {
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+            z-index: 0;
+            animation: floatGlow 8s infinite alternate ease-in-out;
+        }
+
+        .bg-glow-2 {
+            position: absolute;
+            bottom: -10%;
+            left: -10%;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+            z-index: 0;
+            animation: floatGlow 10s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-30px, -40px) scale(1.15); }
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 430px;
+            padding: 30px 20px;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Back Navigation Button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            width: fit-content;
+            transition: color 0.2s;
+        }
+
+        .back-btn:active {
+            color: #ffffff;
+        }
+
+        /* Glass Form Card */
+        .card-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 28px 20px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Form Controls */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .code-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 18px 16px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            outline: none;
+            transition: all 0.25s ease;
+            text-align: center;
+            /* منع تحديد النص باللمس أو الفأرة */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .code-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: normal;
+            font-weight: 400;
+            font-size: 14px;
+            text-transform: none;
+        }
+
+        .code-input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            padding: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Toast Messages System */
+        .alert-box {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            width: calc(100% - 40px);
+            max-width: 390px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            line-height: 1.4;
+        }
+
+        .alert-box.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Toast Colors */
+        .alert-success {
+            background: rgba(16, 185, 129, 0.95);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.95);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.95);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Helper info box */
+        .demo-info {
+            margin-top: 20px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            text-align: center;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Backgrounds -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Toast Alert Box -->
+    <div id="toastAlert" class="alert-box"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Back Button -->
+        <a href="index.html" class="back-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            Назад
+        </a>
+
+        <!-- Main Card Form -->
+        <div class="card-box">
+            <div class="header">
+                <h1>Активация карты</h1>
+            </div>
+
+            <div class="form-group">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="codeInput" 
+                        class="code-input" 
+                        placeholder="Введите код здесь" 
+                        maxlength="16"
+                        autocomplete="new-password"
+                        autocorrect="off"
+                        autocapitalize="characters"
+                        spellcheck="false"
+                        inputmode="text"
+                        onpaste="return false;"
+                        oncopy="return false;"
+                        oncut="return false;"
+                        oncontextmenu="return false;"
+                    >
+                </div>
+
+                <button id="submitBtn" class="submit-btn">
+                    Подтвердить код
+                </button>
+            </div>
+
+            <div class="demo-info">
+                Код должен состоять из 16 символов (только английские буквы и цифры).
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+    const CARD_CODES = {
+    // الأكواد القديمة
+    "ZERO000000000000": 0,
+    "FAIL111122223333": 0,
+    "EURO111111111111": 1,
+    "CARD000000000001": 1,
+    "EURO555555555555": 5,
+    "EURO101010101010": 10,
+    "EURO202020202020": 20,
+    "EURO505050505050": 50,
+    "EURO100100100100": 100,
+
+    // الأكواد الجديدة (بقيمة 0 يورو)
+    "X1A2B3C4D5E6F7G8": 0,
+    "H9J1K2L3M4N5P6Q7": 0,
+    "R8S9T1U2V3W4X5Y6": 0,
+    "Z7A8B9C1D2E3F4G5": 0,
+    "H6J7K8L9M1N2P3Q4": 0,
+    "R5S6T7U8V9W1X2Y3": 0,
+    "Z4A5B6C7D8E9F1G2": 0,
+    "H3J4K5L6M7N8P9Q1": 0,
+    "R2S3T4U5V6W7X8Y9": 0,
+    "Z1A2B3C4D5E6F7G8": 0,
+    "A9B8C7D6E5F4G3H2": 0,
+    "J1K2L3M4N5P6Q7R8": 0,
+    "S9T1U2V3W4X5Y6Z7": 0,
+    "B8C9D1E2F3G4H5J6": 0,
+    "K7L8M9N1P2Q3R4S5": 0,
+    "T6U7V8W9X1Y2Z3A4": 0,
+    "C5D6E7F8G9H1J2K3": 0,
+    "L4M5N6P7Q8R9S1T2": 0,
+    "U3V4W5X6Y7Z8A9B1": 0,
+    "D2E3F4G5H6J7K8L9": 0,
+    "M1N2P3Q4R5S6T7U8": 0,
+    "V9W1X2Y3Z4A5B6C7": 0,
+    "D8E9F1G2H3J4K5L6": 0,
+    "M7N8P9Q1R2S3T4U5": 0,
+    "V6W7X8Y9Z1A2B3C4": 0,
+    "E5F6G7H8J9K1L2M3": 0,
+    "N4P5Q6R7S8T9U1V2": 0,
+    "W3X4Y5Z6A7B8C9D1": 0,
+    "F2G3H4J5K6L7M8N9": 0,
+    "P1Q2R3S4T5U6V7W8": 0,
+    "X9Y1Z2A3B4C5D6E7": 0,
+    "G8H9J1K2L3M4N5P6": 0,
+    "Q7R8S9T1U2V3W4X5": 0,
+    "Y6Z7A8B9C1D2E3F4": 0,
+    "H5J6K7L8M9N1P2Q3": 0,
+    "R4S5T6U7V8W9X1Y2": 0,
+    "Z3A4B5C6D7E8F9G1": 0,
+    "J2K3L4M5N6P7Q8R9": 0,
+    "S1T2U3V4W5X6Y7Z8": 0,
+    "A9B1C2D3E4F5G6H7": 0,
+    "K8L9M1N2P3Q4R5S6": 0,
+    "T7U8V9W1X2Y3Z4A5": 0,
+    "B6C7D8E9F1G2H3J4": 0,
+    "K5L6M7N8P9Q1R2S3": 0,
+    "T4U5V6W7X8Y9Z1A2": 0,
+    "C3D4E5F6G7H8J9K1": 0,
+    "L2M3N4P5Q6R7S8T9": 0,
+    "U1V2W3X4Y5Z6A7B8": 0,
+    "D9E1F2G3H4J5K6L7": 0,
+    "M8N9P1Q2R3S4T5U6": 0,
+    "V7W8X9Y1Z2A3B4C5": 0,
+    "E6F7G8H9J1K2L3M4": 0,
+    "N5P6Q7R8S9T1U2V3": 0,
+    "W4X5Y6Z7A8B9C1D2": 0,
+    "F3G4H5J6K7L8M9N1": 0,
+    "P2Q3R4S5T6U7V8W9": 0,
+    "X1Y2Z3A4B5C6D7E8": 0,
+    "G9H1J2K3L4M5N6P7": 0,
+    "Q8R9S1T2U3V4W5X6": 0,
+    "Y7Z8A9B1C2D3E4F5": 0,
+    "H6J7K8L9M1N2P3Q4": 0,
+    "R5S6T7U8V9W1X2Y3": 0,
+    "Z4A5B6C7D8E9F1G2": 0,
+    "J3K4L5M6N7P8Q9R1": 0,
+    "S2T3U4V5W6X7Y8Z9": 0,
+    "A1B2C3D4E5F6G7H8": 0,
+    "K9L1M2N3P4Q5R6S7": 0,
+    "T8U9V1W2X3Y4Z5A6": 0,
+    "B7C8D9E1F2G3H4J5": 0,
+    "L6M7N8P9Q1R2S3T4": 0,
+    "U5V6W7X8Y9Z1A2B3": 0,
+    "C4D5E6F7G8H9J1K2": 0,
+    "M3N4P5Q6R7S8T9U1": 0,
+    "V2W3X4Y5Z6A7B8C9": 0,
+    "D1E2F3G4H5J6K7L8": 0,
+    "N9P1Q2R3S4T5U6V7": 0,
+    "W8X9Y1Z2A3B4C5D6": 0,
+    "E7F8G9H1J2K3L4M5": 0,
+    "P6Q7R8S9T1U2V3W4": 0,
+    "X5Y6Z7A8B9C1D2E3": 0,
+    "F4G5H6J7K8L9M1N2": 0,
+    "Q3R4S5T6U7V8W9X1": 0,
+    "Y2Z3A4B5C6D7E8F9": 0,
+    "G1H2J3K4L5M6N7P8": 0,
+    "R9S1T2U3V4W5X6Y7": 0,
+    "Z8A9B1C2D3E4F5G6": 0,
+    "H7J8K9L1M2N3P4Q5": 0,
+    "S6T7U8V9W1X2Y3Z4": 0,
+    "A5B6C7D8E9F1G2H3": 0,
+    "J4K5L6M7N8P9Q1R2": 0,
+    "T3U4V5W6X7Y8Z9A1": 0,
+    "B2C3D4E5F6G7H8J9": 0,
+    "K1L2M3N4P5Q6R7S8": 0,
+    "U9V1W2X3Y4Z5A6B7": 0,
+    "C8D9E1F2G3H4J5K6": 0,
+    "L7M8N9P1Q2R3S4T5": 0,
+    "V8W9X1Y2Z3A4B5C6": 0,
+    "D7E8F9G1H2J3K4L5": 0,
+    "M6N7P8Q9R1S2T3U4": 0,
+    "W5X6Y7Z8A9B1C2D3": 0,
+
+    "A1B2C3D4E5F6G7H8": 1,
+"J9K0L1M2N3P4Q5R6": 1,
+"S7T8U9V0W1X2Y3Z4": 1,
+"B5C6D7E8F9G0H1J2": 1,
+"K3L4M5N6P7Q8R9S0": 1,
+"T1U2V3W4X5Y6Z7A8": 1,
+"C9D0E1F2G3H4J5K6": 1,
+"L7M8N9P0Q1R2S3T4": 1,
+"U5V6W7X8Y9Z0A1B2": 1,
+"D3E4F5G6H7J8K9L0": 1,
+"M1N2P3Q4R5S6T7U8": 1,
+"V9W0X1Y2Z3A4B5C6": 1,
+"E7F8G9H0J1K2L3M4": 1,
+"N5P6Q7R8S9T0U1V2": 1,
+"W3X4Y5Z6A7B8C9D0": 1,
+"F1G2H3J4K5L6M7N8": 1,
+"P9Q0R1S2T3U4V5W6": 1,
+"X7Y8Z9A0B1C2D3E4": 1,
+"G5H6J7K8L9M0N1P2": 1,
+"Q3R4S5T6U7V8W9X0": 1,
+"Y1Z2A3B4C5D6E7F8": 1,
+"H9J0K1L2M3N4P5Q6": 1,
+"R7S8T9U0V1W2X3Y4": 1,
+"Z5A6B7C8D9E0F1G2": 1,
+"H3J4K5L6M7N8P9Q0": 1,
+"R1S2T3U4V5W6X7Y8": 1,
+"Z9A0B1C2D3E4E5F6": 1,
+"G7H8J9K0L1M2N3P4": 1,
+"Q5R6S7T8U9V0W1X2": 1,
+"Y3Z4A5B6C7D8E9F0": 1,
+"G1H2J3K4L5M6N7P8": 1,
+"Q9R0S1T2U3V4W5X6": 1,
+"Y7Z8A9B0C1D2E3F4": 1,
+"G5H6J7K8L9M0N1P2": 1,
+"Q3R4S5T6U7V8W9X0": 1,
+"Y1Z2A3B4C5D6E7F8": 1,
+"H9J0K1L2M3N4P5Q6": 1,
+"R7S8T9U0V1W2X3Y4": 1,
+"Z5A6B7C8D9E0F1G2": 1,
+"H3J4K5L6M7N8P9Q0": 1,
+"R1S2T3U4V5W6X7Y8": 1,
+"Z9A0B1C2D3E4F5G6": 1,
+"H7J8K9L0M1N2P3Q4": 1,
+"R5S6T7U8V9W0X1Y2": 1,
+"Z3A4B5C6D7E8F9G0": 1,
+"H1J2K3L4M5N6P7Q8": 1,
+"R9S0T1U2V3W4X5Y6": 1,
+"Z7A8B9C0D1E2F3G4": 1,
+"H5J6K7L8M9N0P1Q2": 1,
+"R3S4T5U6V7W8X9Y0": 1,
+"Z1A2B3C4D5E6F7G8": 1,
+"H9J0K1L2M3N4P5Q6": 1,
+"R7S8T9U0V1W2X3Y4": 1,
+"Z5A6B7C8D9E0F1G2": 1,
+"H3J4K5L6M7N8P9Q0": 1,
+"R1S2T3U4V5W6X7Y8": 1,
+"Z9A0B1C2D3E4F5G6": 1,
+"H7J8K9L0M1N2P3Q4": 1,
+"R5S6T7U8V9W0X1Y2": 1,
+"Z3A4B5C6D7E8F9G0": 1,
+"H1J2K3L4M5N6P7Q8": 1,
+"R9S0T1U2V3W4X5Y6": 1,
+"Z7A8B9C0D1E2F3G4": 1,
+"H5J6K7L8M9N0P1Q2": 1,
+"R3S4T5U6V7W8X9Y0": 1,
+"Z1A2B3C4D5E6F7G8": 1,
+"H9J0K1L2M3N4P5Q6": 1,
+"R7S8T9U0V1W2X3Y4": 1,
+"Z5A6B7C8D9E0F1G2": 1,
+"H3J4K5L6M7N8P9Q0": 1,
+"R1S2T3U4V5W6X7Y8": 1,
+"Z9A0B1C2D3E4F5G6": 1,
+"H7J8K9L0M1N2P3Q4": 1,
+"R5S6T7U8V9W0X1Y2": 1,
+"Z3A4B5C6D7E8F9G0": 1,
+"H1J2K3L4M5N6P7Q8": 1,
+"R9S0T1U2V3W4X5Y6": 1,
+"Z7A8B9C0D1E2F3G4": 1,
+"H5J6K7L8M9N0P1Q2": 1,
+"R3S4T5U6V7W8X9Y0": 1,
+"Z1A2B3C4D5E6F7G8": 1,
+"H9J0K1L2M3N4P5Q6": 1,
+"R7S8T9U0V1W2X3Y4": 1,
+"Z5A6B7C8D9E0F1G2": 1,
+"H3J4K5L6M7N8P9Q0": 1,
+"R1S2T3U4V5W6X7Y8": 1,
+"Z9A0B1C2D3E4F5G6": 1,
+"H7J8K9L0M1N2P3Q4": 1,
+"R5S6T7U8V9W0X1Y2": 1,
+"Z3A4B5C6D7E8F9G0": 1,
+"H1J2K3L4M5N6P7Q8": 1,
+"R9S0T1U2V3W4X5Y6": 1,
+"Z7A8B9C0D1E2F3G4": 1,
+"H5J6K7L8M9N0P1Q2": 1,
+"R3S4T5U6V7W8X9Y0": 1,
+"Z1A2B3C4D5E6F7G8": 1,
+"H9J0K1L2M3N4P5Q6": 1,
+"R7S8T9U0V1W2X3Y4": 1,
+"Z5A6B7C8D9E0F1G2": 1,
+"H3J4K5L6M7N8P9Q0": 1,
+
+"K8M2N4P6Q8R1S3T5": 1,
+"U7V9W2X4Y6Z8A1B3": 1,
+"C5D7E9F1G3H5J7K9": 1,
+"L2M4N6P8Q1R3S5T7": 1,
+"U9V1W3X5Y7Z9A2B4": 1,
+"C6D8E1F3G5H7J9K2": 1,
+"L4M6N8P1Q3R5S7T9": 1,
+"U2V4W6X8Y1Z3A5B7": 1,
+"C9D2E4F6G8H1J3K5": 1,
+"L7M9N2P4Q6R8S1T3": 1,
+"U5V7W9X2Y4Z6A8B1": 1,
+"C3D5E7F9G2H4J6K8": 1,
+"L1M3N5P7Q9R2S4T6": 1,
+"U8V1W4X6Y8Z1A3B5": 1,
+"C7D9E2F4G6H8J1K3": 1,
+"L5M7N9P2Q4R6S8T1": 1,
+"U3V5W7X9Y2Z4A6B8": 1,
+"C1D4E6F8G1H3J5K7": 1,
+"L9M2N4P7Q9R1S4T6": 1,
+"U8V2W5X7Y9Z3A5B8": 1,
+"C2D6E8F1G4H7J9K3": 1,
+"L5M8N1P3Q6R9S2T4": 1,
+"U7V1W3X6Y8Z2A4B7": 1,
+"C9D3E5F8G2H4J6K1": 1,
+"L3M6N9P2Q5R8S1T4": 1,
+"U7V0W2X5Y8Z1A4B6": 1,
+"C9D1E3F6G8H2J5K7": 1,
+"L0M2N5P7Q1R4S6T9": 1,
+"U1V3W5X8Y0Z2A5B7": 1,
+"C9D1E4F6G8H0J3K5": 1,
+"L7M0N2P4Q6R9S1T3": 1,
+"U5V8W0X2Y4Z7A9B1": 1,
+"C3D6E8F0G2H4J7K9": 1,
+"L1M4N6P8Q0R2S5T7": 1,
+"U9V1W3X6Y8Z0A2B4": 1,
+"C6D9E1F3G5H8J0K2": 1,
+"L4M7N9P1Q3R6S8T0": 1,
+"U2V5W7X9Y1Z4A6B8": 1,
+"C0D2E5F7G9H1J4K6": 1,
+"L8M0N3P5Q7R9S2T4": 1,
+"U6V8W1X3Y5Z7A0B2": 1,
+"C4D6E9F1G3H5J8K0": 1,
+"L2M5N7P9Q1R3S6T8": 1,
+"U0V2W4X7Y9Z1A3B5": 1,
+"C7D0E2F4G6H9J1K3": 1,
+"L5M8N0P2Q4R7S9T1": 1,
+"U3V6W8X0Y2Z4A7B9": 1,
+"C1D3E6F8G0H2J5K7": 1,
+"L9M1N4P6Q8R0S2T5": 1,
+"U7V9W2X4Y6Z8A1B0": 1,
+"P3Q6R9S2T5U8V1W4": 1,
+"X7Y0Z3A6B9C2D5E8": 1,
+"F1G4H7J0K3L6M9N2": 1,
+"P5Q8R1S4T7U0V3W6": 1,
+"X9Y2Z5A8B1C4D7E0": 1,
+"F3G6H9J2K5L8M1N4": 1,
+"P7Q0R3S6T9U2V5W8": 1,
+"X1Y4Z7A0B3C6D9E2": 1,
+"F5G8H1J4K7L0M3N6": 1,
+"P9Q2R5S8T1U4V7W0": 1,
+"X3Y6Z9A2B5C8D1E4": 1,
+"F7G0H3J6K9L2M5N8": 1,
+"P1Q4R7S0T3U6V9W2": 1,
+"X5Y8Z1A4B7C0D3E6": 1,
+"F9G2H5J8K1L4M7N0": 1,
+"P3Q6R9S1T4U7V0W3": 1,
+"X6Y9Z2A5B8C1D4E7": 1,
+"F0G3H6J9K2L5M8N1": 1,
+"P4Q7R0S3T6U9V2W5": 1,
+"X8Y1Z4A7B0C3D6E9": 1,
+"F2G5H8J1K4L7M0N3": 1,
+"P6Q9R2S5T8U1V4W7": 1,
+"X0Y3Z6A9B2C5D8E1": 1,
+"F4G7H0J3K6L9M2N5": 1,
+"P8Q1R4S7T0U3V6W9": 1,
+"X2Y5Z8A1B4C7D0E3": 1,
+"F6G9H2J5K8L1M4N7": 1,
+"P0Q3R6S9T2U5V8W1": 1,
+"X4Y7Z0A3B6C9D2E5": 1,
+"F8G1H4J7K0L3M6N9": 1,
+"P2Q5R8S1T4U7V0W3": 1,
+"X5Y8Z2A4B7C0D3E9": 1,
+"F1G4H7J0K3L6M9N3": 1,
+"P5Q8R1S4T7U0V3W7": 1,
+"X9Y2Z5A8B1C4D7E1": 1,
+"F3G6H9J2K5L8M1N5": 1,
+"P7Q0R3S6T9U2V5W9": 1,
+"X1Y4Z7A0B3C6D9E3": 1,
+"F5G8H1J4K7L0M3N7": 1,
+"P9Q2R5S8T1U4V7W1": 1,
+"X3Y6Z9A2B5C8D1E5": 1,
+"F7G0H3J6K9L2M5N9": 1,
+"P1Q4R7S0T3U6V9W3": 1,
+"X5Y8Z1A4B7C0D3E7": 1,
+"F9G2H5J8K1L4M7N1": 1,
+"P3Q6R9S1T4U7V0W4": 1,
+"X6Y9Z2A5B8C1D4E8": 1,
+"F0G3H6J9K2L5M8N2": 1,
+"P4Q7R0S3T6U9V2W6": 1,
+"X8Y1Z4A7B0C3D6E0": 1,
+
+"M1N3P5Q7R9S2T4U6": 5,
+"V8W0X2Y4Z6A8B1C3": 5,
+"D5E7F9G2H4J6K8L0": 5,
+"M2N4P6Q8R1S3T5U7": 5,
+"V9W1X3Y5Z7A9B2C4": 5,
+"D6E8F0G3H5J7K9L1": 5,
+"M3N5P7Q9R2S4T6U8": 5,
+"V0W2X4Y6Z8A1B3C5": 5,
+"D7E9F1G4H6J8K0L2": 5,
+"M4N6P8Q0R3S5T7U9": 5,
+"V1W3X5Y7Z9A2B4C6": 5,
+"D8E0F2G5H7J9K1L3": 5,
+"M5N7P9Q1R4S6T8U0": 5,
+"V2W4X6Y8Z0A3B5C7": 5,
+"D9E1F3G6H8J0K2L4": 5,
+"M6N8P0Q2R5S7T9U1": 5,
+"V3W5X7Y9Z1A4B6C8": 5,
+"D0E2F4G7H9J1K3L5": 5,
+"M7N9P1Q3R6S8T0U2": 5,
+"V4W6X8Y0Z2A5B7C9": 5,
+"D1E3F5G8H0J2K4L6": 5,
+"M8N0P2Q4R7S9T1U3": 5,
+"V5W7X9Y1Z3A6B8C0": 5,
+"D2E4F6G9H1J3K5L7": 5,
+"M9N1P3Q5R8S0T2U4": 5,
+"V6W8X0Y2Z4A7B9C1": 5,
+"D3E5F7G0H2J4K6L8": 5,
+"M0N2P4Q6R9S1T3U5": 5,
+"V7W9X1Y3Z5A8B0C2": 5,
+"D4E6F8G1H3J5K7L9": 5,
+"N1P3Q5R7S9T2U4V6": 5,
+"W8X0Y2Z4A6B8C1D3": 5,
+"E5F7G9H2J4K6L8M0": 5,
+"N2P4Q6R8S0T3U5V7": 5,
+"W9X1Y3Z5A7B9C2D4": 5,
+"E6F8G0H3J5K7L9M1": 5,
+"N3P5Q7R9S1T4U6V8": 5,
+"W0X2Y4Z6A8B0C3D5": 5,
+"E7F9G1H4J6K8L0M2": 5,
+"N4P6Q8R0S2T5U7V9": 5,
+"W1X3Y5Z7A9B1C4D6": 5,
+"E8F0G2H5J7K9L1M3": 5,
+"N5P7Q9R1S3T6U8V0": 5,
+"W2X4Y6Z8A0B2C5D7": 5,
+"E9F1G3H6J8K0L2M4": 5,
+"N6P8Q0R2S4T7U9V1": 5,
+"W3X5Y7Z9A1B3C6D8": 5,
+"E0F2G4H7J9K1L3M5": 5,
+"N7P9Q1R3S5T8U0V2": 5,
+"W4X6Y8Z0A2B4C7D9": 5,
+"P1Q4R7S0T2U5V8W1": 5,
+"X4Y7Z0A3B5C8D1E4": 5,
+"F7G0H3J6K9L2M5N8": 5,
+"P2Q5R8S1T3U6V9W2": 5,
+"X5Y8Z1A4B6C9D2E5": 5,
+"F8G1H4J7K0L3M6N9": 5,
+"P3Q6R9S2T4U7V0W3": 5,
+"X6Y9Z2A5B7C0D3E6": 5,
+"F9G2H5J8K1L4M7N0": 5,
+"P4Q7R0S3T5U8V1W4": 5,
+"X7Y0Z3A6B8C1D4E7": 5,
+"F0G3H6J9K2L5M8N1": 5,
+"P5Q8R1S4T6U9V2W5": 5,
+"X8Y1Z4A7B9C2D5E8": 5,
+"F1G4H7J0K3L6M9N2": 5,
+"P6Q9R2S5T7U0V3W6": 5,
+"X9Y2Z5A8B0C3D6E9": 5,
+"F2G5H8J1K4L7M0N3": 5,
+"P7Q0R3S6T8U1V4W7": 5,
+"X0Y3Z6A9B1C4D7E0": 5,
+"F3G6H9J2K5L8M1N4": 5,
+"P8Q1R4S7T9U2V5W8": 5,
+"X1Y4Z7A0B2C5D8E1": 5,
+"F4G7H0J3K6L9M2N5": 5,
+"P9Q2R5S8T0U3V6W9": 5,
+"X2Y5Z8A1B3C6D9E2": 5,
+"F5G8H1J4K7L0M3N6": 5,
+"P0Q3R6S9T1U4V7W0": 5,
+"X3Y6Z9A2B4C7D0E3": 5,
+"F6G9H2J5K8L1M4N7": 5,
+"R2S5T8U1V4W7X0Y3": 5,
+"Z6A9B2C5D8E1F4G7": 5,
+"H0J3K6L9M2N5P8Q1": 5,
+"R3S6T9U2V5W8X1Y4": 5,
+"Z7A0B3C6D9E2F5G8": 5,
+"H1J4K7L0M3N6P9Q2": 5,
+"R4S7T0U3V6W9X2Y5": 5,
+"Z8A1B4C7D0E3F6G9": 5,
+"H2J5K8L1M4N7P0Q3": 5,
+"R5S8T1U4V7W0X3Y6": 5,
+"Z9A2B5C8D1E4F7G0": 5,
+"H3J6K9L2M5N8P1Q4": 5,
+"R6S9T2U5V8W1X4Y7": 5,
+"Z0A3B6C9D2E5F8G1": 5,
+"H4J7K0L3M6N9P2Q5": 5,
+"R7S0T3U6V9W2X5Y8": 5,
+"Z1A4B7C0D3E6F9G2": 5,
+"H5J8K1L4M7N0P3Q6": 5,
+"R8S1T4U7V0W3X6Y9": 5,
+"Z2A5B8C1D4E7F0G3": 5,
+
+"B1C4D7E0F3G6H9J2": 5,
+"K5L8M1N4P7Q0R3S6": 5,
+"T9U2V5W8X1Y4Z7A0": 5,
+"B2C5D8E1F4G7H0J3": 5,
+"K6L9M2N5P8Q1R4S7": 5,
+"T0U3V6W9X2Y5Z8A1": 5,
+"B3C6D9E2F5G8H1J4": 5,
+"K7L0M3N6P9Q2R5S8": 5,
+"T1U4V7W0X3Y6Z9A2": 5,
+"B4C7D0E3F6G9H2J5": 5,
+"K8L1M4N7P0Q3R6S9": 5,
+"T2U5V8W1X4Y7Z0A3": 5,
+"B5C8D1E4F7G0H3J6": 5,
+"K9L2M5N8P1Q4R7S0": 5,
+"T3U6V9W2X5Y8Z1A4": 5,
+"B6C9D2E5F8G1H4J7": 5,
+"K0L3M6N9P2Q5R8S1": 5,
+"T4U7V0W3X6Y9Z2A5": 5,
+"B7C0D3E6F9G2H5J8": 5,
+"K1L4M7N0P3Q6R9S2": 5,
+"T5U8V1W4X7Y0Z3A6": 5,
+"B8C1D4E7F0G3H6J9": 5,
+"K2L5M8N1P4Q7R0S3": 5,
+"T6U9V2W5X8Y1Z4A7": 5,
+"B9C2D5E8F1G4H7J0": 5,
+"K3L6M9N2P5Q8R1S4": 5,
+"T7U0V3W6X9Y2Z5A8": 5,
+"B0C3D6E9F2G5H8J1": 5,
+"K4L7M0N3P6Q9R2S5": 5,
+"T8U1V4W7X0Y3Z6A9": 5,
+"C1D4E7F0G3H6J9K2": 5,
+"L5M8N1P4Q7R0S3T6": 5,
+"U9V2W5X8Y1Z4A7B0": 5,
+"C2D5E8F1G4H7J0K3": 5,
+"L6M9N2P5Q8R1S4T7": 5,
+"U0V3W6X9Y2Z5A8B1": 5,
+"C3D6E9F2G5H8J1K4": 5,
+"L7M0N3P6Q9R2S5T8": 5,
+"U1V4W7X0Y3Z6A9B2": 5,
+"C4D7E0F3G6H9J2K5": 5,
+"L8M1N4P7Q0R3S6T9": 5,
+"U2V5W8X1Y4Z7A0B3": 5,
+"C5D8E1F4G7H0J3K6": 5,
+"L9M2N5P8Q1R4S7T0": 5,
+"U3V6W9X2Y5Z8A1B4": 5,
+"C6D9E2F5G8H1J4K7": 5,
+"L0M3N6P9Q2R5S8T1": 5,
+"U4V7W0X3Y6Z9A2B5": 5,
+"C7D0E3F6G9H2J5K8": 5,
+"L1M4N7P0Q3R6S9T2": 5,
+"A2B5C8D1E4F7G0H3": 5,
+"J6K9L2M5N8P1Q4R7": 5,
+"S0T3U6V9W2X5Y8Z1": 5,
+"A3B6C9D2E5F8G1H4": 5,
+"J7K0L3M6N9P2Q5R8": 5,
+"S1T4U7V0W3X6Y9Z2": 5,
+"A4B7C0D3E6F9G2H5": 5,
+"J8K1L4M7N0P3Q6R9": 5,
+"S2T5U8V1W4X7Y0Z3": 5,
+"A5B8C1D4E7F0G3H6": 5,
+"J9K2L5M8N1P4Q7R0": 5,
+"S3T6U9V2W5X8Y1Z4": 5,
+"A6B9C2D5E8F1G4H7": 5,
+"J0K3L6M9N2P5Q8R1": 5,
+"S4T7U0V3W6X9Y2Z5": 5,
+"A7B0C3D6E9F2G5H8": 5,
+"J1K4L7M0N3P6Q9R2": 5,
+"S5T8U1V4W7X0Y3Z6": 5,
+"A8B1C4D7E0F3G6H9": 5,
+"J2K5L8M1N4P7Q0R3": 5,
+"S6T9U2V5W8X1Y4Z7": 5,
+"A9B2C5D8E1F4G7H0": 5,
+"J3K6L9M2N5P8Q1R4": 5,
+"S7T0U3V6W9X2Y5Z8": 5,
+"A0B3C6D9E2F5G8H1": 5,
+"J4K7L0M3N6P9Q2R5": 5,
+"S8T1U4V7W0X3Y6Z9": 5,
+"A1B4C7D0E3F6G9H2": 5,
+"J5K8L1M4N7P0Q3R6": 5,
+"S9T2U5V8W1X4Y7Z0": 5,
+"D2E5F8G1H4J7K0L3": 5,
+"M6N9P2Q5R8S1T4U7": 5,
+"V0W3X6Y9Z2A5B8C1": 5,
+"D3E6F9G2H5J8K1L4": 5,
+"M7N0P3Q6R9S2T5U8": 5,
+"V1W4X7Y0Z3A6B9C2": 5,
+"D4E7F0G3H6J9K2L5": 5,
+"M8N1P4Q7R0S3T6U9": 5,
+"V2W5X8Y1Z4A7B0C3": 5,
+"D5E8F1G4H7J0K3L6": 5,
+"M9N2P5Q8R1S4T7U0": 5,
+"V3W6X9Y2Z5A8B1C4": 5,
+"D6E9F2G5H8J1K4L7": 5,
+"M0N3P6Q9R2S5T8U1": 5,
+"V4W7X0Y3Z6A9B2C5": 5,
+"D7E0F3G6H9J2K5L8": 5,
+"M1N4P7Q0R3S6T9U2": 5,
+"V5W8X1Y4Z7A0B3C6": 5,
+"D8E1F4G7H0J3K6L9": 5,
+"M2N5P8Q1R4S7T0U3": 5,
+
+"E3F6G9H2J5K8L1M4": 10,
+"N7P0Q3R6S9T2U5V8": 10,
+"W1X4Y7Z0A3B6C9D2": 10,
+"E4F7G0H3J6K9L2M5": 10,
+"N8P1Q4R7S0T3U6V9": 10,
+"W2X5Y8Z1A4B7C0D3": 10,
+"E5F8G1H4J7K0L3M6": 10,
+"N9P2Q5R8S1T4U7V0": 10,
+"W3X6Y9Z2A5B8C1D4": 10,
+"E6F9G2H5J8K1L4M7": 10,
+"N0P3Q6R9S2T5U8V1": 10,
+"W4X7Y0Z3A6B9C2D5": 10,
+"E7F0G3H6J9K2L5M8": 10,
+"N1P4Q7R0S3T6U9V2": 10,
+"W5X8Y1Z4A7B0C3D6": 10,
+"E8F1G4H7J0K3L6M9": 10,
+"N2P5Q8R1S4T7U0V3": 10,
+"W6X9Y2Z5A8B1C4D7": 10,
+"E9F2G5H8J1K4L7M0": 10,
+"N3P6Q9R2S5T8U1V4": 10,
+"W7X0Y3Z6A9B2C5D8": 10,
+"E0F3G6H9J2K5L8M1": 10,
+"N4P7Q0R3S6T9U2V5": 10,
+"W8X1Y4Z7A0B3C6D9": 10,
+"F1G4H7J0K3L6M9N2": 10,
+"P5Q8R1S4T7U0V3W6": 10,
+"X9Y2Z5A8B1C4D7E0": 10,
+"F2G5H8J1K4L7M0N3": 10,
+"P6Q9R2S5T8U1V4W7": 10,
+"X0Y3Z6A9B2C5D8E1": 10,
+"F3G6H9J2K5L8M1N4": 10,
+"P7Q0R3S6T9U2V5W8": 10,
+"X1Y4Z7A0B3C6D9E2": 10,
+"F4G7H0J3K6L9M2N5": 10,
+"P8Q1R4S7T0U3V6W9": 10,
+"X2Y5Z8A1B4C7D0E3": 10,
+"F5G8H1J4K7L0M3N6": 10,
+"P9Q2R5S8T1U4V7W0": 10,
+"X3Y6Z9A2B5C8D1E4": 10,
+"F6G9H2J5K8L1M4N7": 10,
+"P0Q3R6S9T2U5V8W1": 10,
+"X4Y7Z0A3B6C9D2E5": 10,
+"F7G0H3J6K9L2M5N8": 10,
+"P1Q4R7S0T3U6V9W2": 10,
+"X5Y8Z1A4B7C0D3E6": 10,
+"F8G1H4J7K0L3M6N9": 10,
+"P2Q5R8S1T4U7V0W3": 10,
+"X6Y9Z2A5B8C1D4E7": 10,
+"F9G2H5J8K1L4M7N0": 10,
+"P3Q6R9S2T5U8V1W4": 10,
+"G0H3J6K9L2M5N8P1": 10,
+"Q4R7S0T3U6V9W2X5": 10,
+"Y8Z1A4B7C0D3E6F9": 10,
+"G1H4J7K0L3M6N9P2": 10,
+"Q5R8S1T4U7V0W3X6": 10,
+"Y9Z2A5B8C1D4E7F0": 10,
+"G2H5J8K1L4M7N0P3": 10,
+"Q6R9S2T5U8V1W4X7": 10,
+"Y0Z3A6B9C2D5E8F1": 10,
+"G3H6J9K2L5M8N1P4": 10,
+"Q7R0S3T6U9V2W5X8": 10,
+"Y1Z4A7B0C3D6E9F2": 10,
+"G4H7J0K3L6M9N2P5": 10,
+"Q8R1S4T7U0V3W6X9": 10,
+"Y2Z5A8B1C4D7E0F3": 10,
+"G5H8J1K4L7M0N3P6": 10,
+"Q9R2S5T8U1V4W7X0": 10,
+"Y3Z6A9B2C5D8E1F4": 10,
+"G6H9J2K5L8M1N4P7": 10,
+"Q0R3S6T9U2V5W8X1": 10,
+"Y4Z7A0B3C6D9E2F5": 10,
+"G7H0J3K6L9M2N5P8": 10,
+"Q1R4S7T0U3V6W9X2": 10,
+"Y5Z8A1B4C7D0E3F6": 10,
+"G8H1J4K7L0M3N6P9": 10,
+"Q2R5S8T1U4V7W0X3": 10,
+"Y6Z9A2B5C8D1E4F7": 10,
+"H0J3K6L9M2N5P8Q1": 10,
+"R4S7T0U3V6W9X2Y5": 10,
+"Z8A1B4C7D0E3F6G9": 10,
+"H1J4K7L0M3N6P9Q2": 10,
+"R5S8T1U4V7W0X3Y6": 10,
+"Z9A2B5C8D1E4F7G0": 10,
+"H2J5K8L1M4N7P0Q3": 10,
+"R6S9T2U5V8W1X4Y7": 10,
+"Z0A3B6C9D2E5F8G1": 10,
+"H3J6K9L2M5N8P1Q4": 10,
+"R7S0T3U6V9W2X5Y8": 10,
+"Z1A4B7C0D3E6F9G2": 10,
+"H4J7K0L3M6N9P2Q5": 10,
+"R8S1T4U7V0W3X6Y9": 10,
+"Z2A5B8C1D4E7F0G3": 10,
+"H5J8K1L4M7N0P3Q6": 10,
+"R9S2T5U8V1W4X7Y0": 10,
+"Z3A6B9C2D5E8F1G4": 10,
+"H6J9K2L5M8N1P4Q7": 10,
+"R0S3T6U9V2W5X8Y1": 10,
+"Z4A7B0C3D6E9F2G5": 10,
+"H7J0K3L6M9N2P5Q8": 10,
+"R1S4T7U0V3W6X9Y2": 10,
+
+"J1K4L7M0N3P6Q9R2": 20,
+"S5T8U1V4W7X0Y3Z6": 20,
+"A9B2C5D8E1F4G7H0": 20,
+"J2K5L8M1N4P7Q0R3": 20,
+"S6T9U2V5W8X1Y4Z7": 20,
+"A0B3C6D9E2F5G8H1": 20,
+"J3K6L9M2N5P8Q1R4": 20,
+"S7T0U3V6W9X2Y5Z8": 20,
+"A1B4C7D0E3F6G9H2": 20,
+"J4K7L0M3N6P9Q2R5": 20,
+"S8T1U4V7W0X3Y6Z9": 20,
+"A2B5C8D1E4F7G0H3": 20,
+"J5K8L1M4N7P0Q3R6": 20,
+"S9T2U5V8W1X4Y7Z0": 20,
+"A3B6C9D2E5F8G1H4": 20,
+"J6K9L2M5N8P1Q4R7": 20,
+"S0T3U6V9W2X5Y8Z1": 20,
+"A4B7C0D3E6F9G2H5": 20,
+"J7K0L3M6N9P2Q5R8": 20,
+"S1T4U7V0W3X6Y9Z2": 20,
+"A5B8C1D4E7F0G3H6": 20,
+"J8K1L4M7N0P3Q6R9": 20,
+"S2T5U8V1W4X7Y0Z3": 20,
+"A6B9C2D5E8F1G4H7": 20,
+"J9K2L5M8N1P4Q7R0": 20,
+"S3T6U9V2W5X8Y1Z4": 20,
+"A7B0C3D6E9F2G5H8": 20,
+"J0K3L6M9N2P5Q8R1": 20,
+"S4T7U0V3W6X9Y2Z5": 20,
+"A8B1C4D7E0F3G6H9": 20,
+"K1L4M7N0P3Q6R9S2": 20,
+"T5U8V1W4X7Y0Z3A6": 20,
+"B9C2D5E8F1G4H7J0": 20,
+"K2L5M8N1P4Q7R0S3": 20,
+"T6U9V2W5X8Y1Z4A7": 20,
+"B0C3D6E9F2G5H8J1": 20,
+"K3L6M9N2P5Q8R1S4": 20,
+"T7U0V3W6X9Y2Z5A8": 20,
+"B1C4D7E0F3G6H9J2": 20,
+"K4L7M0N3P6Q9R2S5": 20,
+"T8U1V4W7X0Y3Z6A9": 20,
+"B2C5D8E1F4G7H0J3": 20,
+"K5L8M1N4P7Q0R3S6": 20,
+"T9U2V5W8X1Y4Z7A0": 20,
+"B3C6D9E2F5G8H1J4": 20,
+"K6L9M2N5P8Q1R4S7": 20,
+"T0U3V6W9X2Y5Z8A1": 20,
+"B4C7D0E3F6G9H2J5": 20,
+"K7L0M3N6P9Q2R5S8": 20,
+"T1U4V7W0X3Y6Z9A2": 20,
+
+"L1M4N7P0Q3R6S9T2": 100,
+"U5V8W1X4Y7Z0A3B6": 100,
+"C9D2E5F8G1H4J7K0": 100,
+"L2M5N8P1Q4R7S0T3": 100,
+"U6V9W2X5Y8Z1A4B7": 100,
+"C0D3E6F9G2H5J8K1": 100,
+"L3M6N9P2Q5R8S1T4": 100,
+"U7V0W3X6Y9Z2A5B8": 100,
+"C1D4E7F0G3H6J9K2": 100,
+"L4M7N0P3Q6R9S2T5": 100,
+"U8V1W4X7Y0Z3A6B9": 100,
+"C2D5E8F1G4H7J0K3": 100,
+"L5M8N1P4Q7R0S3T6": 100,
+"U9V2W5X8Y1Z4A7B0": 100,
+"C3D6E9F2G5H8J1K4": 100,
+"L6M9N2P5Q8R1S4T7": 100,
+"U0V3W6X9Y2Z5A8B1": 100,
+"C4D7E0F3G6H9J2K5": 100,
+"L7M0N3P6Q9R2S5T8": 100,
+"U1V4W7X0Y3Z6A9B2": 100,
+"C5D8E1F4G7H0J3K6": 100,
+"L8M1N4P7Q0R3S6T9": 100,
+"U2V5W8X1Y4Z7A0B3": 100,
+"C6D9E2F5G8H1J4K7": 100,
+"L9M2N5P8Q1R4S7T0": 100,
+"U3V6W9X2Y5Z8A1B4": 100,
+"C7D0E3F6G9H2J5K8": 100,
+"L0M3N6P9Q2R5S8T1": 100,
+"U4V7W0X3Y6Z9A2B5": 100,
+"C8D1E4F7G0H3J6K9": 100,
+"M1N4P7Q0R3S6T9U2": 100,
+"V5W8X1Y4Z7A0B3C6": 100,
+"D9E2F5G8H1J4K7L0": 100,
+"M2N5P8Q1R4S7T0U3": 100,
+"V6W9X2Y5Z8A1B4C7": 100,
+"D0E3F6G9H2J5K8L1": 100,
+"M3N6P9Q2R5S8T1U4": 100,
+"V7W0X3Y6Z9A2B5C8": 100,
+"D1E4F7G0H3J6K9L2": 100,
+"M4N7P0Q3R6S9T2U5": 100,
+"V8W1X4Y7Z0A3B6C9": 100,
+"D2E5F8G1H4J7K0L3": 100,
+"M5N8P1Q4R7S0T3U6": 100,
+"V9W2X5Y8Z1A4B7C0": 100,
+"D3E6F9G2H5J8K1L4": 100,
+"M6N9P2Q5R8S1T4U7": 100,
+"V0W3X6Y9Z2A5B8C1": 100,
+"D4E7F0G3H6J9K2L5": 100,
+"M7N0P3Q6R9S2T5U8": 100,
+"V1W4X7Y0Z3A6B9C2": 100,
+"D5E8F1G4H7J0K3L6": 100,
+"M8N1P4Q7R0S3T6U9": 100,
+"V2W5X8Y1Z4A7B0C3": 100,
+"D6E9F2G5H8J1K4L7": 100,
+"M9N2P5Q8R1S4T7U0": 100,
+"V3W6X9Y2Z5A8B1C4": 100,
+"D7E0F3G6H9J2K5L8": 100,
+"M0N3P6Q9R2S5T8U1": 100,
+"V4W7X0Y3Z6A9B2C5": 100,
+"D8E1F4G7H0J3K6L9": 100,
+"N1P4Q7R0S3T6U9V2": 100,
+"W5X8Y1Z4A7B0C3D6": 100,
+"E9F2G5H8J1K4L7M0": 100,
+"N2P5Q8R1S4T7U0V3": 100,
+"W6X9Y2Z5A8B1C4D7": 100,
+"E0F3G6H9J2K5L8M1": 100,
+"N3P6Q9R2S5T8U1V4": 100,
+"W7X0Y3Z6A9B2C5D8": 100,
+"E1F4G7H0J3K6L9M2": 100,
+"N4P7Q0R3S6T9U2V5": 100,
+"W8X1Y4Z7A0B3C6D9": 100,
+"E2F5G8H1J4K7L0M3": 100,
+"N5P8Q1R4S7T0U3V6": 100,
+"W9X2Y5Z8A1B4C7D0": 100,
+"E3F6G9H2J5K8L1M4": 100,
+"N6P9Q2R5S8T1U4V7": 100,
+"W0X3Y6Z9A2B5C8D1": 100,
+"E4F7G0H3J6K9L2M5": 100,
+"N7P0Q3R6S9T2U5V8": 100,
+"W1X4Y7Z0A3B6C9D2": 100,
+"E5F8G1H4J7K0L3M6": 100,
+"N8P1Q4R7S0T3U6V9": 100,
+"W2X5Y8Z1A4B7C0D3": 100,
+"E6F9G2H5J8K1L4M7": 100,
+"N9P2Q5R8S1T4U7V0": 100,
+"W3X6Y9Z2A5B8C1D4": 100,
+"E7F0G3H6J9K2L5M8": 100,
+"N0P3Q6R9S2T5U8V1": 100,
+"W4X7Y0Z3A6B9C2D5": 100,
+"E8F1G4H7J0K3L6M9": 100,
+"P1Q4R7S0T3U6V9W2": 100,
+"X5Y8Z1A4B7C0D3E6": 100,
+"F9G2H5J8K1L4M7N0": 100,
+"P2Q5R8S1T4U7V0W3": 100,
+"X6Y9Z2A5B8C1D4E7": 100,
+"F0G3H6J9K2L5M8N1": 100,
+"P3Q6R9S2T5U8V1W4": 100,
+"X7Y0Z3A6B9C2D5E8": 100,
+"F1G4H7J0K3L6M9N2": 100,
+"P4Q7R0S3T6U9V2W5": 100,
+"X8Y1Z4A7B0C3D6E9": 100,
+"F2G5H8J1K4L7M0N3": 100,
+"P5Q8R1S4T7U0V3W6": 100,
+"X9Y2Z5A8B1C4D7E0": 100,
+"F3G6H9J2K5L8M1N4": 100,
+"P6Q9R2S5T8U1V4W7": 100,
+"X0Y3Z6A9B2C5D8E1": 100,
+"F4G7H0J3K6L9M2N5": 100,
+"P7Q0R3S6T9U2V5W8": 100,
+"X1Y4Z7A0B3C6D9E2": 100,
+"F5G8H1J4K7L0M3N6": 100,
+"P8Q1R4S7T0U3V6W9": 100,
+"X2Y5Z8A1B4C7D0E3": 100,
+"F6G9H2J5K8L1M4N7": 100,
+"P9Q2R5S8T1U4V7W0": 100,
+"X3Y6Z9A2B5C8D1E4": 100,
+"F7G0H3J6K9L2M5N8": 100,
+"P0Q3R6S9T2U5V8W1": 100,
+"X4Y7Z0A3B6C9D2E5": 100,
+"F8G1H4J7K0L3M6N9": 100,
+"Q1R4S7T0U3V6W9X2": 100,
+"Y5Z8A1B4C7D0E3F6": 100,
+"G8H1J4K7L0M3N6P9": 100,
+"Q2R5S8T1U4V7W0X3": 100,
+"Y6Z9A2B5C8D1E4F7": 100,
+"G9H2J5K8L1M4N7P0": 100,
+"Q3R6S9T2U5V8W1X4": 100,
+"Y7Z0A3B6C9D2E5F8": 100,
+"G0H3J6K9L2M5N8P1": 100,
+"Q4R7S0T3U6V9W2X5": 100,
+"Y8Z1A4B7C0D3E6F9": 100,
+"G1H4J7K0L3M6N9P2": 100,
+"Q5R8S1T4U7V0W3X6": 100,
+"Y9Z2A5B8C1D4E7F0": 100,
+"G2H5J8K1L4M7N0P3": 100,
+"Q6R9S2T5U8V1W4X7": 100,
+"Y0Z3A6B9C2D5E8F1": 100,
+"G3H6J9K2L5M8N1P4": 100,
+"Q7R0S3T6U9V2W5X8": 100,
+"Y1Z4A7B0C3D6E9F2": 100,
+"G4H7J0K3L6M9N2P5": 100,
+"Q8R1S4T7U0V3W6X9": 100,
+"Y2Z5A8B1C4D7E0F3": 100,
+"G5H8J1K4L7M0N3P6": 100,
+"Q9R2S5T8U1V4W7X0": 100,
+"Y3Z6A9B2C5D8E1F4": 100,
+"G6H9J2K5L8M1N4P7": 100,
+"Q0R3S6T9U2V5W8X1": 100,
+"Y4Z7A0B3C6D9E2F5": 100,
+"G7H0J3K6L9M2N5P8": 100,
+};
+
+    const codeInput = document.getElementById('codeInput');
+    const submitBtn = document.getElementById('submitBtn');
+    const toastAlert = document.getElementById('toastAlert');
+
+    let alertTimer = null;
+    let lastValue = "";
+
+    /* 1. منع أحداث النسخ/القص/اللصق وقائمة اللمس المطول */
+    ['paste', 'copy', 'cut', 'contextmenu', 'drag', 'drop'].forEach(eventName => {
+        codeInput.addEventListener(eventName, function(e) {
+            e.preventDefault();
+            return false;
+        });
+    });
+
+    /* 2. اعتراض عملية اللصق قبل دخولها من الكيبورد الذكي أو الحافظة (beforeinput) */
+    codeInput.addEventListener('beforeinput', function(e) {
+        if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop' || e.inputType === 'insertReplacementText') {
+            e.preventDefault();
+            return false;
+        }
+        
+        if (e.data && e.data.length > 1) {
+            e.preventDefault();
+            return false;
+        }
+    });
+
+    /* 3. حماية إضافية عبر حدث input لمنع إدخال النص المنسوخ إن تمكن الكيبورد من تجاوزه */
+    codeInput.addEventListener('input', function(e) {
+        const newValue = this.value;
+
+        if (newValue.length - lastValue.length > 1) {
+            this.value = lastValue;
+            return;
+        }
+
+        this.value = this.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+        lastValue = this.value;
+    });
+
+    /* دالة عرض الرسائل لمدة 3 ثواني */
+    function showAlert(message, type) {
+        if (alertTimer) clearTimeout(alertTimer);
+
+        toastAlert.textContent = message;
+        toastAlert.className = `alert-box alert-${type} show`;
+
+        alertTimer = setTimeout(() => {
+            toastAlert.classList.remove('show');
+        }, 3000);
+    }
+
+    /* دالة إضافة المبلغ للرصيد وتخزينه */
+    function addBalance(amount) {
+        let currentBalance = parseFloat(localStorage.getItem('user_balance')) || 0;
+        currentBalance += amount;
+        localStorage.setItem('user_balance', currentBalance);
+    }
+
+    /* عند الضغط على زر "Подтвердить код" */
+    submitBtn.addEventListener('click', function() {
+        const enteredCode = codeInput.value.trim();
+
+        if (enteredCode.length < 16) {
+            showAlert("Пожалуйста, введите полный 16-значный код.", "warning");
+            return;
+        }
+
+        if (CARD_CODES.hasOwnProperty(enteredCode)) {
+            const amount = CARD_CODES[enteredCode];
+
+            if (amount === 0) {
+                showAlert("Код недействителен или его баланс составляет 0 евро.", "error");
+            } else {
+                // إضافة المبلغ تلقائياً للرصيد المحفوظ
+                addBalance(amount);
+                
+                showAlert(`${amount} евро был успешно списан.`, "success");
+                codeInput.value = '';
+                lastValue = '';
+            }
+        } else {
+            showAlert("Код недействителен или его баланс составляет 0 евро.", "error");
+        }
+    });
+</script>
+</body>
+</html>

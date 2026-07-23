@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Баланс счета</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #0b0d17;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Background Glows */
+        .bg-glow-1 {
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+            z-index: 0;
+            animation: floatGlow 8s infinite alternate ease-in-out;
+        }
+
+        .bg-glow-2 {
+            position: absolute;
+            bottom: -10%;
+            left: -10%;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+            z-index: 0;
+            animation: floatGlow 10s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-30px, -40px) scale(1.15); }
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 430px;
+            padding: 30px 20px;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Back Navigation Button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            width: fit-content;
+            transition: color 0.2s;
+        }
+
+        .back-btn:active {
+            color: #ffffff;
+        }
+
+        /* Glass Form Card */
+        .card-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 32px 24px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        /* Top Header Text */
+        .sub-header {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        /* Divider Line */
+        .divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 20px 0;
+        }
+
+        /* Main Balance Text Box */
+        .balance-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .balance-label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Balance Amount in Green */
+        .balance-amount {
+            color: #10b981;
+            font-size: 28px;
+            font-weight: 800;
+            text-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Reset Button (Optional) */
+        .action-btn {
+            display: inline-block;
+            margin-top: 28px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:active {
+            background: rgba(255, 255, 255, 0.12);
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Backgrounds -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Back Button -->
+        <a href="index.html" class="back-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            Назад
+        </a>
+
+        <!-- Main Card Form -->
+        <div class="card-box">
+            
+            <!-- النص في الأعلى -->
+            <p class="sub-header">Это баланс вашего счета.</p>
+
+            <div class="divider"></div>
+
+            <!-- الكلمة والمبلغ باللون الأخضر مع رمز اليورو -->
+            <div class="balance-container">
+                <span class="balance-label">Ваш баланс —</span>
+                <span class="balance-amount"><span id="userBalance">0</span> €</span>
+            </div>
+
+            <!-- زر للعودة لإضافة كود جديد -->
+            <a href="codecart.html" class="action-btn">
+                Пополнить баланс
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // قراءة الرصيد الحالي من ذاكرة المتصفح المحلية عند فتح الصفحة
+        function loadBalance() {
+            const savedBalance = localStorage.getItem('user_balance');
+            const balanceElement = document.getElementById('userBalance');
+            
+            if (savedBalance !== null) {
+                balanceElement.textContent = savedBalance;
+            } else {
+                balanceElement.textContent = "0";
+            }
+        }
+
+        // تشغيل الدالة فور تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', loadBalance);
+    </script>
+</body>
+</html>
